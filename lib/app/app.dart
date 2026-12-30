@@ -132,6 +132,7 @@ class _YunXAppState extends State<YunXApp> {
                       ),
                     ),
                     child: prism_glass.LiquidGlassScope(
+                      enabled: true,
                       quality: prism_glass.LiquidGlassQuality.standard,
                       child: prism_glass.LiquidGlassHost(
                         enabled: true,
