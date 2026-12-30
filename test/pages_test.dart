@@ -8,6 +8,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 import 'package:yunx/app/app.dart';
 import 'package:yunx/data/auth/account_repository.dart';
 import 'package:yunx/data/auth/bookmark_repository.dart';
@@ -256,7 +257,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(prism.NavigationDock),
         matching: find.byIcon(Icons.download_outlined),
       ),
     );

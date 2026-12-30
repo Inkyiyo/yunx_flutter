@@ -9,6 +9,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 import 'package:yunx/app/app.dart';
 import 'package:yunx/data/auth/account_repository.dart';
 import 'package:yunx/data/db/app_database.dart';
@@ -53,7 +54,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(prism.NavigationDock),
         matching: find.byIcon(Icons.download_outlined),
       ),
     );
@@ -77,7 +78,7 @@ void main() {
 
     await tester.tap(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(prism.NavigationDock),
         matching: find.byIcon(Icons.download_outlined),
       ),
     );
@@ -102,7 +103,7 @@ void main() {
     await tester.pumpWidget(await _app());
     await tester.pumpAndSettle();
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(prism.NavigationDock), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
   });
 
@@ -115,7 +116,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(NavigationRail), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(prism.NavigationDock), findsNothing);
   });
 
   testWidgets('Windows 宽屏使用扩展侧栏和品牌区', (tester) async {
