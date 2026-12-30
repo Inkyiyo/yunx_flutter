@@ -100,7 +100,6 @@ class _YunXAppState extends State<YunXApp> {
                 PrismUiLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
               ],
               builder: (context, child) {
                 final effectiveTheme = Theme.of(context);
