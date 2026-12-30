@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/icons/glyphs.dart' as prism_glyphs;
 import 'package:prism_ui/prism_ui.dart' as prism;
 
 import '../../core/constants.dart';
@@ -226,19 +227,19 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                   onSelected: (i) => setState(() => _index = i),
                   destinations: const [
                     prism.NavigationDockDestination(
-                      glyph: prism.Glyphs.search,
+                      glyph: prism_glyphs.Glyphs.search,
                       label: '解析',
                     ),
                     prism.NavigationDockDestination(
-                      glyph: prism.Glyphs.eye,
+                      glyph: prism_glyphs.Glyphs.eye,
                       label: '账号',
                     ),
                     prism.NavigationDockDestination(
-                      glyph: prism.Glyphs.copy,
+                      glyph: prism_glyphs.Glyphs.copy,
                       label: '下载',
                     ),
                     prism.NavigationDockDestination(
-                      glyph: prism.Glyphs.more,
+                      glyph: prism_glyphs.Glyphs.more,
                       label: '设置',
                     ),
                   ],

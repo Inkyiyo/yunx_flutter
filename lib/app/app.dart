@@ -87,7 +87,11 @@ class _YunXAppState extends State<YunXApp> {
             return prism.PrismApp(
               title: AppInfo.displayName,
               debugShowCheckedModeBanner: false,
-              themeMode: _themeMode,
+              themeMode: switch (_themeMode) {
+                ThemeMode.light => prism.ThemeMode.light,
+                ThemeMode.dark => prism.ThemeMode.dark,
+                ThemeMode.system => prism.ThemeMode.system,
+              },
               liquidGlass: prism.LiquidGlassQuality.standard,
               theme: prism.ThemeData(
                 colorScheme: prism.ColorScheme.fromSeed(
