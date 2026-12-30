@@ -11,6 +11,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/liquid_glass.dart' as prism_glass;
+import 'package:prism_ui/liquid_glass_capture.dart' as prism_capture;
 import 'package:prism_ui/prism_ui.dart' as prism;
 
 import '../core/constants.dart';
@@ -83,46 +85,7 @@ class _YunXAppState extends State<YunXApp> {
         child: AnimatedBuilder(
           animation: _settings,
           builder: (context, _) {
-            final seed = _seedColor ?? const Color(0xFF4C8BF5);
-            return prism.PrismApp(
-              title: AppInfo.displayName,
-              debugShowCheckedModeBanner: false,
-              themeMode: switch (_themeMode) {
-                ThemeMode.light => prism.ThemeMode.light,
-                ThemeMode.dark => prism.ThemeMode.dark,
-                ThemeMode.system => prism.ThemeMode.system,
-              },
-              liquidGlass: prism.LiquidGlassQuality.standard,
-              theme: prism.ThemeData(
-                colorScheme: prism.ColorScheme.fromSeed(
-                  seedColor: seed,
-                  brightness: Brightness.light,
-                  style: prism.ColorStyle.vivid,
-                ),
-              ),
-              darkTheme: prism.ThemeData(
-                colorScheme: prism.ColorScheme.fromSeed(
-                  seedColor: seed,
-                  brightness: Brightness.dark,
-                  style: prism.ColorStyle.vivid,
-                ),
-              ),
-              locale: const Locale('zh', 'CN'),
-              supportedLocales: const [Locale('zh', 'CN'), Locale('en', 'US')],
-              localizationsDelegates: [
-                PrismUiLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-              ],
-              builder: (context, child) {
-                final size = MediaQuery.sizeOf(context);
-                if (size.isEmpty) return const SizedBox.shrink();
-                return prism.ViewScope(
-                  size: size,
-                  isMobile: size.width < 720,
-                  child: child!,
-                );
-              },
-              home: MaterialApp(
+            return MaterialApp(
               title: AppInfo.displayName,
               debugShowCheckedModeBanner: false,
               theme: buildTheme(brightness: Brightness.light, seed: _seedColor),
@@ -131,6 +94,14 @@ class _YunXAppState extends State<YunXApp> {
                 seed: _seedColor,
               ),
               themeMode: _themeMode,
+              locale: const Locale('zh', 'CN'),
+              supportedLocales: const [Locale('zh', 'CN'), Locale('en', 'US')],
+              localizationsDelegates: [
+                PrismUiLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
               builder: (context, child) {
                 final effectiveTheme = Theme.of(context);
                 Widget content = child!;
@@ -147,6 +118,28 @@ class _YunXAppState extends State<YunXApp> {
                 }
                 // 显式接管系统栏，避免部分安卓设备把状态栏留给启动主题的黑色背景。
                 // 放在 MaterialApp.builder 最外层，路由切换时也不会回落到 AppBar 默认值。
+                final seed = _seedColor ?? const Color(0xFF4C8BF5);
+                final size = MediaQuery.sizeOf(context);
+                content = prism.ViewScope(
+                  size: size,
+                  isMobile: size.width < 720,
+                  child: prism.Theme(
+                    data: prism.ThemeData(
+                      colorScheme: prism.ColorScheme.fromSeed(
+                        seedColor: seed,
+                        brightness: effectiveTheme.brightness,
+                        style: prism.ColorStyle.vivid,
+                      ),
+                    ),
+                    child: prism_glass.LiquidGlassScope(
+                      quality: prism_glass.LiquidGlassQuality.standard,
+                      child: prism_capture.LiquidGlassHost(
+                        enabled: true,
+                        child: content,
+                      ),
+                    ),
+                  ),
+                );
                 return AnnotatedRegion<SystemUiOverlayStyle>(
                   value: systemBarStyleFor(effectiveTheme.brightness),
                   child: content,
@@ -155,7 +148,6 @@ class _YunXAppState extends State<YunXApp> {
               home: _RootGate(
                 repository: widget.repository,
                 settings: _settings,
-              ),
               ),
             );
           },

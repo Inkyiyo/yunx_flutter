@@ -211,18 +211,18 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                     ),
                   ],
                 )
-              : content,
-          floatingActionButton: _index == MainTab.download.index
-              ? FloatingActionButton(
-                  tooltip: '添加下载任务',
-                  onPressed: () =>
-                      showAddDownloadDialog(context, DownloadScope.of(context)),
-                  child: const Icon(Icons.add),
-                )
-              : null,
-          bottomNavigationBar: useRail
-              ? null
-              : prism.NavigationDock(
+              : Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        bottom: prism.NavigationDock.insetOf(context),
+                      ),
+                      child: content,
+                    ),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: prism.NavigationDock(
                   selectedIndex: _index,
                   onSelected: (i) => setState(() => _index = i),
                   destinations: const [
@@ -244,6 +244,17 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
                     ),
                   ],
                 ),
+                    ),
+                  ],
+                ),
+          floatingActionButton: _index == MainTab.download.index
+              ? FloatingActionButton(
+                  tooltip: '添加下载任务',
+                  onPressed: () =>
+                      showAddDownloadDialog(context, DownloadScope.of(context)),
+                  child: const Icon(Icons.add),
+                )
+              : null,
         ),
       ),
     );
