@@ -98,8 +98,7 @@ class _YunXAppState extends State<YunXApp> {
               supportedLocales: const [Locale('zh'), Locale('en', 'US')],
               localizationsDelegates: [
                 PrismUiLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
               ],
               builder: (context, child) {
                 final effectiveTheme = Theme.of(context);
