@@ -258,7 +258,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(prism.NavigationDock),
-        matching: find.byIcon(Icons.download_outlined),
+        matching: find.text('下载'),
       ),
     );
     await tester.pump(const Duration(milliseconds: 600));

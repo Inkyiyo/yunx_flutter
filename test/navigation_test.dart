@@ -55,7 +55,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(prism.NavigationDock),
-        matching: find.byIcon(Icons.download_outlined),
+        matching: find.text('下载'),
       ),
     );
     // 下载页有循环波浪动画，等到切换动画结束即可
@@ -79,7 +79,7 @@ void main() {
     await tester.tap(
       find.descendant(
         of: find.byType(prism.NavigationDock),
-        matching: find.byIcon(Icons.download_outlined),
+        matching: find.text('下载'),
       ),
     );
     await tester.pump();
