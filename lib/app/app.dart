@@ -9,8 +9,6 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart'
-    hide GlobalMaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/liquid_glass.dart' as prism_glass;
 import 'package:prism_ui/prism_ui.dart' as prism;
