@@ -9,7 +9,9 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 import '../core/constants.dart';
 import '../data/auth/account_repository.dart';
@@ -18,6 +20,7 @@ import '../data/settings/app_settings.dart';
 import '../features/download/download_controller.dart';
 import '../features/onboarding/onboarding_page.dart';
 import 'navigation/app_shell.dart';
+import 'prism_l10n.dart';
 import 'theme/app_theme.dart';
 
 class YunXApp extends StatefulWidget {
@@ -80,7 +83,42 @@ class _YunXAppState extends State<YunXApp> {
         child: AnimatedBuilder(
           animation: _settings,
           builder: (context, _) {
-            return MaterialApp(
+            final seed = _seedColor ?? const Color(0xFF4C8BF5);
+            return prism.PrismApp(
+              title: AppInfo.displayName,
+              debugShowCheckedModeBanner: false,
+              themeMode: _themeMode,
+              liquidGlass: prism.LiquidGlassQuality.standard,
+              theme: prism.ThemeData(
+                colorScheme: prism.ColorScheme.fromSeed(
+                  seedColor: seed,
+                  brightness: Brightness.light,
+                  style: prism.ColorStyle.vivid,
+                ),
+              ),
+              darkTheme: prism.ThemeData(
+                colorScheme: prism.ColorScheme.fromSeed(
+                  seedColor: seed,
+                  brightness: Brightness.dark,
+                  style: prism.ColorStyle.vivid,
+                ),
+              ),
+              locale: const Locale('zh', 'CN'),
+              supportedLocales: const [Locale('zh', 'CN'), Locale('en', 'US')],
+              localizationsDelegates: [
+                PrismUiLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+              ],
+              builder: (context, child) {
+                final size = MediaQuery.sizeOf(context);
+                if (size.isEmpty) return const SizedBox.shrink();
+                return prism.ViewScope(
+                  size: size,
+                  isMobile: size.width < 720,
+                  child: child!,
+                );
+              },
+              home: MaterialApp(
               title: AppInfo.displayName,
               debugShowCheckedModeBanner: false,
               theme: buildTheme(brightness: Brightness.light, seed: _seedColor),
@@ -113,6 +151,7 @@ class _YunXAppState extends State<YunXApp> {
               home: _RootGate(
                 repository: widget.repository,
                 settings: _settings,
+              ),
               ),
             );
           },

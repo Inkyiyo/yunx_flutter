@@ -7,6 +7,8 @@ name: build
 # 上传会直接失败。Release 模式下由 prepare 先建草稿 Release，
 # Android / Windows 构建完成后用 gh 直接往这个 Release 上传文件。
 on:
+  push:
+    branches: [prism-ui]
   workflow_dispatch:
     inputs:
       release:
@@ -57,7 +59,7 @@ jobs:
         run: echo "tag=build-$(date -u +%Y%m%d-%H%M%S)" >> "$GITHUB_OUTPUT"
 
       - name: 创建草稿 Release
-        if: inputs.release
+        if: inputs.release || github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -180,7 +182,7 @@ jobs:
           ls -lh dist
 
       - name: 上传 APK 到 Release
-        if: inputs.release
+        if: inputs.release || github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -246,7 +248,7 @@ jobs:
           Get-Item yunx-windows-x64.zip | Format-List Name, Length
 
       - name: 上传 Windows 包到 Release
-        if: inputs.release
+        if: inputs.release || github.event_name == 'push'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -257,7 +259,7 @@ jobs:
   release:
     name: 发布 Release
     needs: [prepare, android, windows]
-    if: inputs.release
+    if: inputs.release || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: 发布草稿 Release

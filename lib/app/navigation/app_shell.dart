@@ -9,6 +9,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:prism_ui/prism_ui.dart' as prism;
 
 import '../../core/constants.dart';
 import '../../data/auth/account_repository.dart';
@@ -220,16 +221,26 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
               : null,
           bottomNavigationBar: useRail
               ? null
-              : NavigationBar(
+              : prism.NavigationDock(
                   selectedIndex: _index,
-                  onDestinationSelected: (i) => setState(() => _index = i),
-                  destinations: [
-                    for (final tab in MainTab.values)
-                      NavigationDestination(
-                        icon: Icon(tab.icon),
-                        selectedIcon: Icon(tab.selectedIcon),
-                        label: tab.label,
-                      ),
+                  onSelected: (i) => setState(() => _index = i),
+                  destinations: const [
+                    prism.NavigationDockDestination(
+                      glyph: prism.Glyphs.search,
+                      label: '解析',
+                    ),
+                    prism.NavigationDockDestination(
+                      glyph: prism.Glyphs.eye,
+                      label: '账号',
+                    ),
+                    prism.NavigationDockDestination(
+                      glyph: prism.Glyphs.copy,
+                      label: '下载',
+                    ),
+                    prism.NavigationDockDestination(
+                      glyph: prism.Glyphs.more,
+                      label: '设置',
+                    ),
                   ],
                 ),
         ),

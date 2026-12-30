@@ -45,7 +45,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.yunx.flutter"
+        applicationId = "cn.inkyiyo.yunx"
         minSdk = 24
         targetSdk = 34
         // versionCode 取自 pubspec 的 +1；versionName 不能直接用 flutter.versionName，
