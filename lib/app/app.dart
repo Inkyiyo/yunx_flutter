@@ -9,10 +9,10 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    hide GlobalMaterialLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:prism_ui/liquid_glass.dart' as prism_glass;
-import 'package:prism_ui/liquid_glass_capture.dart' as prism_capture;
 import 'package:prism_ui/prism_ui.dart' as prism;
 
 import '../core/constants.dart';
@@ -133,7 +133,7 @@ class _YunXAppState extends State<YunXApp> {
                     ),
                     child: prism_glass.LiquidGlassScope(
                       quality: prism_glass.LiquidGlassQuality.standard,
-                      child: prism_capture.LiquidGlassHost(
+                      child: prism_glass.LiquidGlassHost(
                         enabled: true,
                         child: content,
                       ),
