@@ -94,8 +94,8 @@ class _YunXAppState extends State<YunXApp> {
                 seed: _seedColor,
               ),
               themeMode: _themeMode,
-              locale: const Locale('zh', 'CN'),
-              supportedLocales: const [Locale('zh', 'CN'), Locale('en', 'US')],
+              locale: const Locale('zh'),
+              supportedLocales: const [Locale('zh'), Locale('en', 'US')],
               localizationsDelegates: [
                 PrismUiLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
